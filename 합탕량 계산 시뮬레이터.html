@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>래들 합탕 성분 계산 시뮬레이터</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom print styles and table tweaks */
+        @media print {
+            body { -webkit-print-color-adjust: exact; }
+        }
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        .input-cell {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            background: transparent;
+            outline: none;
+        }
+        .input-cell:focus {
+            background-color: #f0f9ff;
+            font-weight: bold;
+        }
+        th, td {
+            vertical-align: middle;
+            text-align: center;
+            padding: 0.5rem; 
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8 font-sans text-gray-800">
+
+    <div class="max-w-7xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden border border-gray-200">
+        
+        <!-- Header -->
+        <header class="bg-slate-800 text-white p-6 text-center">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wide">래들 합탕 성분 계산 시뮬레이터</h1>
+            <p class="text-slate-300 text-sm mt-2">Ladle Molten Steel Mixing Calculation Simulator</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="p-4 md:p-6 overflow-x-auto">
+            
+            <!-- Input Table -->
+            <div class="mb-8">
+                <h2 class="text-xl font-semibold mb-4 text-slate-700 border-l-4 border-blue-600 pl-3">데이터 입력 (Input Data)</h2>
+                <table class="w-full border-collapse border border-slate-300 text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="border border-slate-300 w-24 py-3">구분</th>
+                            <th class="border border-slate-300 w-20 bg-yellow-50">용강량<br>(Ton)</th>
+                            <th class="border border-slate-300">C</th>
+                            <th class="border border-slate-300">Si</th>
+                            <th class="border border-slate-300">Mn</th>
+                            <th class="border border-slate-300">P</th>
+                            <th class="border border-slate-300 bg-orange-50">S</th>
+                            <th class="border border-slate-300">Ni</th>
+                            <th class="border border-slate-300">Cr</th>
+                            <th class="border border-slate-300">Mo</th>
+                            <th class="border border-slate-300">Cu</th>
+                            <th class="border border-slate-300 bg-orange-50">Al</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inputTableBody">
+                        <!-- Accident Ladle Row -->
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-slate-300 font-bold bg-slate-50">사고 래들</td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.1" id="accident_mass" class="input-cell bg-yellow-50" placeholder="0"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_C" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_Si" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_Mn" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_P" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.0001" id="accident_S" class="input-cell bg-orange-50" placeholder="0.0000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_Ni" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_Cr" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_Mo" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="accident_Cu" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.0001" id="accident_Al" class="input-cell bg-orange-50" placeholder="0.0000"></td>
+                        </tr>
+                        
+                        <!-- Ladle A Row -->
+                        <tr class="hover:bg-gray-50">
+                            <td class="border border-slate-300 font-bold bg-slate-50">래들 A</td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.1" id="ladleA_mass" class="input-cell bg-yellow-50" placeholder="0"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_C" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_Si" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_Mn" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_P" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.0001" id="ladleA_S" class="input-cell bg-orange-50" placeholder="0.0000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_Ni" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_Cr" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_Mo" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleA_Cu" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.0001" id="ladleA_Al" class="input-cell bg-orange-50" placeholder="0.0000"></td>
+                        </tr>
+
+                        <!-- Mixing A Row (Input only for mass) -->
+                        <tr class="bg-blue-50">
+                            <td class="border border-slate-300 font-bold text-blue-800">↳ 합탕량 A</td>
+                            <td class="border border-slate-300 p-0 relative">
+                                <input type="number" step="0.1" id="mixA_mass" class="input-cell font-bold text-blue-700 bg-blue-50" placeholder="0">
+                            </td>
+                            <td colspan="10" class="border border-slate-300 text-xs text-gray-400 italic text-left pl-4">
+                                * 사고 래들 용강이 래들 A로 유입되는 양 (Ton)
+                            </td>
+                        </tr>
+
+                        <!-- Ladle B Row -->
+                        <tr class="hover:bg-gray-50 border-t-2 border-slate-200">
+                            <td class="border border-slate-300 font-bold bg-slate-50">래들 B</td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.1" id="ladleB_mass" class="input-cell bg-yellow-50" placeholder="0"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_C" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_Si" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_Mn" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_P" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.0001" id="ladleB_S" class="input-cell bg-orange-50" placeholder="0.0000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_Ni" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_Cr" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_Mo" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.001" id="ladleB_Cu" class="input-cell" placeholder="0.000"></td>
+                            <td class="border border-slate-300 p-0"><input type="number" step="0.0001" id="ladleB_Al" class="input-cell bg-orange-50" placeholder="0.0000"></td>
+                        </tr>
+
+                        <!-- Mixing B Row (Input only for mass) -->
+                        <tr class="bg-blue-50">
+                            <td class="border border-slate-300 font-bold text-blue-800">↳ 합탕량 B</td>
+                            <td class="border border-slate-300 p-0 relative">
+                                <input type="number" step="0.1" id="mixB_mass" class="input-cell font-bold text-blue-700 bg-blue-50" placeholder="0">
+                            </td>
+                            <td colspan="10" class="border border-slate-300 text-xs text-gray-400 italic text-left pl-4">
+                                * 사고 래들 용강이 래들 B로 유입되는 양 (Ton)
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Action Button -->
+            <div class="flex justify-center mb-8">
+                <button onclick="calculate()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-md transition duration-200 transform hover:scale-105 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    합탕 성분 계산
+                </button>
+            </div>
+
+            <!-- Result Table -->
+            <div>
+                <h2 class="text-xl font-semibold mb-4 text-slate-700 border-l-4 border-green-600 pl-3">계산 결과 (Simulation Results)</h2>
+                <table class="w-full border-collapse border border-slate-300 text-sm">
+                    <thead>
+                        <tr class="bg-green-100 text-slate-700">
+                            <th class="border border-slate-300 w-24 py-3">구분</th>
+                            <th class="border border-slate-300 w-20">총 용강량<br>(Ton)</th>
+                            <th class="border border-slate-300">C</th>
+                            <th class="border border-slate-300">Si</th>
+                            <th class="border border-slate-300">Mn</th>
+                            <th class="border border-slate-300">P</th>
+                            <th class="border border-slate-300">S</th>
+                            <th class="border border-slate-300">Ni</th>
+                            <th class="border border-slate-300">Cr</th>
+                            <th class="border border-slate-300">Mo</th>
+                            <th class="border border-slate-300">Cu</th>
+                            <th class="border border-slate-300">Al</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Result A -->
+                        <tr class="bg-white hover:bg-green-50">
+                            <td class="border border-slate-300 font-bold bg-green-50 text-green-800">래들 A 합탕</td>
+                            <td class="border border-slate-300 font-bold text-blue-600" id="res_A_mass">-</td>
+                            <td class="border border-slate-300" id="res_A_C">-</td>
+                            <td class="border border-slate-300" id="res_A_Si">-</td>
+                            <td class="border border-slate-300" id="res_A_Mn">-</td>
+                            <td class="border border-slate-300" id="res_A_P">-</td>
+                            <td class="border border-slate-300 font-semibold text-red-600" id="res_A_S">-</td>
+                            <td class="border border-slate-300" id="res_A_Ni">-</td>
+                            <td class="border border-slate-300" id="res_A_Cr">-</td>
+                            <td class="border border-slate-300" id="res_A_Mo">-</td>
+                            <td class="border border-slate-300" id="res_A_Cu">-</td>
+                            <td class="border border-slate-300 font-semibold text-red-600" id="res_A_Al">-</td>
+                        </tr>
+                        
+                        <!-- Result B -->
+                        <tr class="bg-white hover:bg-green-50">
+                            <td class="border border-slate-300 font-bold bg-green-50 text-green-800">래들 B 합탕</td>
+                            <td class="border border-slate-300 font-bold text-blue-600" id="res_B_mass">-</td>
+                            <td class="border border-slate-300" id="res_B_C">-</td>
+                            <td class="border border-slate-300" id="res_B_Si">-</td>
+                            <td class="border border-slate-300" id="res_B_Mn">-</td>
+                            <td class="border border-slate-300" id="res_B_P">-</td>
+                            <td class="border border-slate-300 font-semibold text-red-600" id="res_B_S">-</td>
+                            <td class="border border-slate-300" id="res_B_Ni">-</td>
+                            <td class="border border-slate-300" id="res_B_Cr">-</td>
+                            <td class="border border-slate-300" id="res_B_Mo">-</td>
+                            <td class="border border-slate-300" id="res_B_Cu">-</td>
+                            <td class="border border-slate-300 font-semibold text-red-600" id="res_B_Al">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 text-xs text-gray-500 text-right">
+                * 성분 함량 단위: % <br>
+                * 계산식: (사고 성분 순분량 + 기존 래들 순분량) / (기존 용강량 + 합탕량) * 100 <br>
+                * S, Al: 소수점 4자리 / 기타: 소수점 3자리 표시
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const components = ['C', 'Si', 'Mn', 'P', 'S', 'Ni', 'Cr', 'Mo', 'Cu', 'Al'];
+
+        function getVal(id) {
+            const val = document.getElementById(id).value;
+            return val === "" ? 0 : parseFloat(val);
+        }
+
+        function calculate() {
+            // Get Source (Accident Ladle) Data
+            const accMassTotal = getVal('accident_mass'); // Not used in calculation directly, but good to have
+            const accComps = {};
+            components.forEach(c => accComps[c] = getVal(`accident_${c}`));
+
+            // --- Calculate A ---
+            const ladleAMass = getVal('ladleA_mass');
+            const mixAMass = getVal('mixA_mass'); // Amount coming FROM Accident TO A
+            const totalMassA = ladleAMass + mixAMass;
+
+            if (totalMassA > 0) {
+                document.getElementById('res_A_mass').innerText = totalMassA.toFixed(1);
+                
+                components.forEach(c => {
+                    const originalPure = ladleAMass * (getVal(`ladleA_${c}`) / 100);
+                    const addedPure = mixAMass * (accComps[c] / 100);
+                    const totalPure = originalPure + addedPure;
+                    
+                    const newPercent = (totalPure / totalMassA) * 100;
+                    
+                    // Formatting: S and Al get 4 decimals, others 3
+                    const decimals = (c === 'S' || c === 'Al') ? 4 : 3;
+                    document.getElementById(`res_A_${c}`).innerText = newPercent.toFixed(decimals);
+                });
+            } else {
+                // Clear if no mass
+                document.getElementById('res_A_mass').innerText = "-";
+                components.forEach(c => document.getElementById(`res_A_${c}`).innerText = "-");
+            }
+
+            // --- Calculate B ---
+            const ladleBMass = getVal('ladleB_mass');
+            const mixBMass = getVal('mixB_mass'); // Amount coming FROM Accident TO B
+            const totalMassB = ladleBMass + mixBMass;
+
+            if (totalMassB > 0) {
+                document.getElementById('res_B_mass').innerText = totalMassB.toFixed(1);
+                
+                components.forEach(c => {
+                    const originalPure = ladleBMass * (getVal(`ladleB_${c}`) / 100);
+                    const addedPure = mixBMass * (accComps[c] / 100);
+                    const totalPure = originalPure + addedPure;
+                    
+                    const newPercent = (totalPure / totalMassB) * 100;
+                    
+                    // Formatting
+                    const decimals = (c === 'S' || c === 'Al') ? 4 : 3;
+                    document.getElementById(`res_B_${c}`).innerText = newPercent.toFixed(decimals);
+                });
+            } else {
+                 // Clear if no mass
+                 document.getElementById('res_B_mass').innerText = "-";
+                 components.forEach(c => document.getElementById(`res_B_${c}`).innerText = "-");
+            }
+        }
+    </script>
+</body>
+</html>
